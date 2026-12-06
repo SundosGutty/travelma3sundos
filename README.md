@@ -1,54 +1,73 @@
-# Travel ma3 Sundos: creator portfolio
+# Travel ma3 Sundos: a creator site that sells collaborations
 
-**Live site: [travelma3sundos.netlify.app](https://travelma3sundos.netlify.app)**
-
-A one-page portfolio for [@travelma3sundos](https://www.instagram.com/travelma3sundos/), an Arabic-speaking travel and lifestyle creator with 26K followers. It is built for the people who book collaborations: hotels, restaurants, spas, tourism boards and lifestyle brands. In a couple of minutes, a brand can see the content, the audience and the results, then send a brief straight from the page.
+**🌍 Live: [travelma3sundos.netlify.app](https://travelma3sundos.netlify.app)**
 
 ![Hero: "making something worth saving", with two Reels playing in phone frames](docs/screenshots/hero.jpg)
 
-## What's on the page
+## The brief
 
-| | |
+I run [@travelma3sundos](https://www.instagram.com/travelma3sundos/), an Arabic-speaking travel and lifestyle account with 26K followers. Brands found me through Instagram, but a profile grid doesn't answer the questions a marketing manager has before booking a creator:
+
+- *What does her content look like?*
+- *Who actually watches it?*
+- *Does it perform?*
+- *How do I work with her?*
+
+**The goal:** a single page that answers all four in under two minutes and makes it easy to send a brief. It is built for hotels, restaurants, spas, tourism boards and lifestyle brands.
+
+## The audience
+
+The reader is a **brand or hotel marketing manager**, not a follower. They are busy, they compare several creators, and they need proof before they reach out. Every section answers one of their questions, in the order they ask them.
+
+## Strategy
+
+| Their question | What the page shows |
 |---|---|
-| **Hero.** Two real Reels (One&Only Portonovi and a Skyscanner travel hack) play in phone frames. They autoplay muted when on screen, and each has its own pause and sound controls. | **Results.** A case study of one city-guide carousel that reached more people than the whole following. The numbers count up and the bars fill in as you scroll. |
-| **Who's watching.** Real follower demographics from Instagram insights (gender, age, regions), shown as an animated donut and bar charts. | **What's in my bag?** A leather work bag. When the section scrolls into view, 12 labelled items fly out: phone, Instagram, TikTok, mic, notebook, hotel key and more. |
-| **Where I've been.** One polaroid per country plus an "Experiences" filter, with a photo lightbox you can use from the keyboard. | **The collab menu and booking form.** Visitors fill in a brief and watch a receipt build. The form sends through Netlify Forms, and there is a pre-filled email fallback. |
+| "What does her content feel like?" | Two real Reels playing in phone frames right in the hero: a spa stay at **One&Only Portonovi** and a **Skyscanner** flight hack. These are a luxury stay and a travel brand, the two kinds of partners I want. |
+| "Who is she?" | A smiling, sun-lit photo abroad and a short bio written to brands, focused on *stays worth the trip and experiences worth telling a friend about*. |
+| "Does it perform?" | A real case study: one city-guide carousel reached **31,895 accounts**, more than my whole following, with **49,574 views, 867 saves, 425 shares and 103 new followers**. |
+| "Who would see my brand?" | Real Instagram follower data: **53% women, 74% aged 25–44**, with followers across North Africa, the Levant & Iraq, the Gulf and Europe. These are the people who plan the trip and choose the hotel. |
+| "What can she make for us?" | "What's in my bag?" shows every tool and format as items popping out of a work bag. Then the collab menu lists Reels, carousels, Stories, UGC, hosted experiences and a results report. |
+| "Has she really been there?" | One polaroid per country, from Paris to Taipei, plus an Experiences filter showing more than hotels. |
+| "How do we start?" | A brief form that builds a "receipt" as you type, then sends straight to my inbox, with email as a fallback. |
 
 <table>
 <tr>
-<td><img src="docs/screenshots/audience.jpg" alt="Audience section with gender donut, age and region bars"></td>
-<td><img src="docs/screenshots/bag.jpg" alt="Leather bag with tools and experiences popping out around it"></td>
+<td><img src="docs/screenshots/audience.jpg" alt="Who's watching: gender, age and regions"></td>
+<td><img src="docs/screenshots/bag.jpg" alt="What's in my bag: tools and experiences popping out"></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/places.jpg" alt="Polaroid gallery of countries visited"></td>
-<td><img src="docs/screenshots/book.jpg" alt="Booking form with a live receipt preview"></td>
+<td><img src="docs/screenshots/places.jpg" alt="Where I've been: one polaroid per country"></td>
+<td><img src="docs/screenshots/book.jpg" alt="Let's book it: brief form with live receipt"></td>
 </tr>
 </table>
 
-<p align="center"><img src="docs/screenshots/mobile.jpg" alt="The hero on a phone" width="300"></p>
+## Creative direction
 
-## How it's built
+**Colour: cream, chocolate and powder blue.** Cream and chocolate feel like a hotel lobby, good coffee and leather luggage. That warm, quiet luxury tells premium brands *you'll be in good hands*. Powder blue brings in sky and sea, so the palette still says *travel* without the usual turquoise clichés.
 
-- **One file, no build step.** `index.html` holds the HTML, CSS and vanilla JavaScript. `media/` holds web-sized photos and Reels, compressed with ffmpeg and stripped of location metadata.
-- **Design.** Cream, chocolate and powder-blue palette. Fonts are Poppins, Mrs Saint Delafield (the handwritten name, which "writes itself" in), Cormorant Garamond, Montserrat and Tajawal for Arabic. Light and dark mode use CSS `light-dark()`.
-- **Motion with care.** Reveals, count-ups, chart fills and the bag all run on `IntersectionObserver`. A visible **pause motion** button and `prefers-reduced-motion` turn every animation off and show the final state. Charts render correctly without JavaScript.
-- **Accessibility.** Screen readers get the real numbers rather than the animated ones, form fields have labelled errors, the lightbox works from the keyboard, and the videos have pause and sound buttons.
-- **Forms.** Netlify Forms with a honeypot field, validation, and a guard against sending the same brief twice. If sending fails, the visitor is pointed to email.
+**Typography, with each font doing one job:**
+- **Poppins Black** for the big headlines. Confident, bold and readable at a glance, like a creator who knows her numbers.
+- **Mrs Saint Delafield**, a handwritten signature that "writes itself" on screen. It's the personal touch: brands hire a person, not a media kit.
+- **Cormorant Garamond italic** for the moving line of services (hotel reels ✦ spa experiences ✦ restaurants ✦ couple dates). It's editorial and magazine-like, and it signals luxury.
+- **Montserrat** for body text, clean and easy to read.
+- **Tajawal** for Arabic lines such as "وين رحلتنا الجاية؟" ("where to next?"), because the audience is Arabic-speaking and the brand should sound like it.
 
-## Run it locally
+**Tone of voice.** Warm, confident and premium. The word "budget" is deliberately absent. The promise is *value*: content that shows a place at its best and leaves future guests knowing why it's worth booking.
 
-```bash
-python3 -m http.server 8080
-```
+**Personality without noise.** Small playful moments make the page memorable without hurting credibility: phones that spill across sections, a spinning "open for collabs" badge, polaroids with tape, and a bag that empties itself.
 
-Then open <http://localhost:8080>. The booking form only sends when the site is hosted on Netlify. Locally it shows the email fallback.
+<p align="center"><img src="docs/screenshots/mobile.jpg" alt="The site on a phone" width="300"></p>
 
-## Deploy
+## What we made
 
-Hosted on Netlify as a static site, with no build command and the repository root as the publish folder. Form submissions are emailed to the site owner.
+A one-page site, live on its own link and ready to put in an Instagram bio, a DM or a pitch email. Brands can watch the work, check the audience and send a brief without leaving the page. On phones, it is designed to scroll quickly.
+
+## Behind the build
+
+A hand-coded static page (HTML, CSS and JavaScript) hosted on Netlify. Briefs go through Netlify Forms. All animations respect a "pause motion" button and the visitor's reduced-motion setting. Run it locally with `python3 -m http.server 8080`.
 
 ---
 
-Design, content and code by **Sundos Gutty** · [Instagram](https://www.instagram.com/travelma3sundos/) · [TikTok](https://www.tiktok.com/@travelma3sundos) · [Portfolio](https://sundos-gutty-portfolio.netlify.app/)
-
-All photos and videos are my own.
+Strategy, copy, design and build: **Sundos Gutty** · [Instagram](https://www.instagram.com/travelma3sundos/) · [TikTok](https://www.tiktok.com/@travelma3sundos) · [Marketing portfolio](https://sundos-gutty-portfolio.netlify.app/)
+All photos and videos are my own. Figures come from Instagram insights (November–December 2026).
