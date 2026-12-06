@@ -29,6 +29,10 @@ h2.big .b{color:var(--blue)}
 .still *{animation-play-state:paused!important;transition:none!important}html.still{scroll-behavior:auto}
 .mt[aria-pressed=true]{background:var(--choc);color:#fbf1e4}
 .sig{font:400 clamp(48px,7vw,96px)/1 "Mrs Saint Delafield",cursive;color:var(--ink)}
+/* handwriting: the name writes itself in, left to right, with a soft ink edge */
+.wr{-webkit-mask:linear-gradient(90deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat;padding:0 .25em}
+.js .wr{-webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position 3s cubic-bezier(.45,.1,.35,1) .2s,mask-position 3s cubic-bezier(.45,.1,.35,1) .2s}
+.js .wr.in{-webkit-mask-position:0 0;mask-position:0 0}
 .kick{font:600 14px Poppins;letter-spacing:2px;text-transform:uppercase;margin:0}.kick i{font-weight:600}
 .txt{color:var(--mut);max-width:58ch;margin:0}
 .ar{font-family:Tajawal,sans-serif;direction:rtl;unicode-bidi:isolate}
@@ -108,7 +112,7 @@ nav.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18p
 .chart h3{font:800 20px Poppins;margin:0 0 4px}
 .bars{display:grid;gap:14px;margin-top:20px}
 .bar{display:grid;grid-template-columns:104px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:14px}
-.bar i{display:block;height:26px;border-radius:999px;background:var(--choc2);width:0;transition:width 2.4s cubic-bezier(.2,.8,.2,1)}.bar:nth-child(2) i{transition-delay:.25s}.bar:nth-child(3) i{transition-delay:.5s}
+.bar i,.ab i{display:block;height:26px;border-radius:999px;background:var(--choc2);transition:width 2.4s cubic-bezier(.2,.8,.2,1)}.bar:nth-child(2) i{transition-delay:.25s}.bar:nth-child(3) i{transition-delay:.5s}
 .bar i{background:light-dark(#6b4226,#e0b48c)}.bar:nth-child(2) i{background:var(--blue)}.bar:nth-child(3) i{background:light-dark(#a8835f,#a88c74)}
 .bar b{text-align:right;font:800 15px Poppins;font-variant-numeric:tabular-nums}
 .chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
@@ -123,14 +127,33 @@ nav.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18p
 .strip{display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px 30px;background:var(--card);border-radius:999px;padding:16px 30px;margin:48px auto 0;max-width:900px;box-shadow:0 20px 40px -28px rgba(75,43,20,.6);font:800 18px Poppins}
 .strip span:nth-child(odd){font-style:italic;font-weight:600}
 /* skills */
-.skillrow{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:24px}
-.case{width:100%;max-width:230px;margin:auto;animation:wob 4s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 24px 20px rgba(75,43,20,.35))}
-@keyframes wob{50%{transform:rotate(4deg)}}
+.skillrow{padding-top:150px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:24px}
+.bag{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:1/1.02;margin:auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bag>svg.body{position:absolute;z-index:2;left:0;bottom:0;width:100%;filter:drop-shadow(0 30px 26px rgba(50,25,8,.35));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bag .it{position:absolute;z-index:1;left:50%;top:52%;width:var(--w,64px);margin-left:calc(var(--w,64px)/-2);opacity:0;transform:translate(0,30px) scale(.4) rotate(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .3s;filter:drop-shadow(0 12px 14px rgba(40,20,8,.35))}
+.bag .it svg{display:block;width:100%;height:auto}
+.bag.open .it{opacity:1;transform:translate(calc(var(--x)*var(--k,1)),calc(var(--y)*var(--k,1))) scale(var(--k,1)) rotate(var(--r))}
+.bag.open>svg.body{transform:translateY(6px) rotate(-1.5deg)}
+.bag .it:nth-child(2){transition-delay:.05s}.bag .it:nth-child(3){transition-delay:.1s}.bag .it:nth-child(4){transition-delay:.15s}.bag .it:nth-child(5){transition-delay:.2s}
+.baghint{text-align:center;font:600 13px Poppins;color:var(--mut);margin:12px 0 0}
 .cloud{display:flex;flex-wrap:wrap;gap:12px}
 .cloud span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font:600 16px Poppins;transform:rotate(var(--r));box-shadow:0 10px 18px -14px rgba(75,43,20,.6);transition:transform .3s}
 .cloud span:nth-child(3n){background:var(--peri);border-color:var(--peri)}
 .cloud span:hover{transform:rotate(0) scale(1.08)}
-@media(max-width:700px){.skillrow{grid-template-columns:1fr}}
+@media(max-width:700px){.skillrow{grid-template-columns:1fr;padding-top:120px}.bag{max-width:250px;--k:.8}}
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:34px}
+.acard{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 30px 60px -36px rgba(75,43,20,.55)}
+.acard h3{font:800 18px Poppins;margin:0 0 14px}
+.big2{font:900 clamp(40px,4.5vw,56px)/1 Poppins;letter-spacing:-1.5px;color:var(--blue);display:block}
+.acard .sub{font-size:13px;color:var(--mut);margin:4px 0 0}
+.ab{display:grid;grid-template-columns:92px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.ab i{height:14px;background:light-dark(#a8835f,#a88c74)}.ab.top i{background:var(--blue)}
+.ab b{text-align:right;font:800 13px Poppins;font-variant-numeric:tabular-nums}
+.donut{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}.donut svg{width:110px;height:110px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16}.donut .seg{transition:stroke-dasharray 2.4s cubic-bezier(.2,.8,.2,1)}
+.key{display:grid;gap:6px;font-size:13px}.key span{display:flex;align-items:center;gap:8px}.key i{width:12px;height:12px;border-radius:4px;flex:none}
+.cities{display:flex;flex-wrap:wrap;gap:8px}.cities span{background:var(--cream);border-radius:999px;padding:6px 14px;font:700 13px Poppins}.cities span:nth-child(-n+3){background:var(--peri)}
 /* places */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--choc2);background:transparent;color:var(--ink);font:700 14px Poppins;cursor:pointer}
@@ -143,6 +166,8 @@ nav.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18p
 .pc .cap small{font:600 11px Montserrat;color:#7a5f4a;margin-left:6px}
 .pc::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:22px;background:rgba(159,183,234,.8);transform:translateX(-50%) rotate(var(--t,-3deg))}
 .pc[hidden]{display:none}
+.more{display:grid;place-content:center;gap:6px;text-align:center;background:#cddcf7;border-radius:4px;padding:24px 14px;transform:rotate(2deg);box-shadow:0 18px 30px -16px rgba(75,43,20,.55);color:#2a1709;min-height:240px}
+.more b{font:400 46px/1 "Mrs Saint Delafield",cursive}.more span{font:600 13px/1.5 Montserrat}
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,560px)}
 dialog::backdrop{background:rgba(31,19,10,.88)}
 dialog{max-height:100dvh;overflow:auto}
@@ -191,10 +216,13 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 14px Poppins;margin-bottom:
 @media(max-width:480px){.two{grid-template-columns:1fr}}
 footer{background:var(--peri);text-align:center;overflow:hidden}
 footer h2.big{font-size:clamp(48px,9vw,130px);color:light-dark(#3d2410,#fbf1e4)}
-footer .sig{display:block;margin-top:-.15em;transform:rotate(-4deg);color:light-dark(#6b4226,#cddcf7)}
+footer .sig{margin-top:-.15em;transform:rotate(-4deg);color:light-dark(#6b4226,#cddcf7)}
 @media(max-width:600px){footer .sig{margin-top:.1em}}
 footer .ar{font-size:24px;margin:10px 0 0}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:22px 0;font:700 15px Poppins}
+footer nav{display:flex;justify-content:center;gap:16px;margin:26px 0}
+footer nav a{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--choc);color:#fbf1e4;transition:transform .3s,box-shadow .3s;box-shadow:0 12px 22px -12px rgba(75,43,20,.7)}
+footer nav a:hover{transform:translateY(-5px) rotate(-8deg)}footer nav svg{width:26px;height:26px}
+footer .sig{display:inline-block}
 footer small{opacity:.8}
 /* motion */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -205,7 +233,7 @@ footer small{opacity:.8}
 <body>
 <nav class="top">
   <a class="logo" href="#top">Sundos</a>
-  <div class="links"><a href="#about">about</a><a href="#results">results</a><a href="#skills">skills</a><a href="#places">places</a><a href="#menu">collab menu</a><a href="#checkout">book</a></div>
+  <div class="links"><a href="#about">about</a><a href="#results">results</a><a href="#audience">audience</a><a href="#skills">my bag</a><a href="#places">places</a><a href="#menu">collab menu</a><a href="#checkout">book</a></div>
   <a class="pill" href="#checkout">work with me</a>
 </nav>
 <button class="mt" id="mt" type="button" aria-pressed="false">pause motion</button>
@@ -216,33 +244,33 @@ footer small{opacity:.8}
   <div class="wrap">
     <h1 class="sr">Sundos Gutty, travel and lifestyle content creator. Making something worth saving.</h1>
     <p class="giant" aria-hidden="true"><span id="g1">making</span><span id="g2">something</span><span id="g3">worth saving</span></p>
-    <div class="sigwrap" aria-hidden="true"><span class="sig">Sundos Gutty</span></div>
+    <div class="sigwrap" aria-hidden="true"><span class="sig wr">Sundos Gutty</span></div>
     <div class="social">
       <a href="https://www.instagram.com/travelma3sundos/" aria-label="Instagram @travelma3sundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
       <a href="https://www.tiktok.com/@travelma3sundos" aria-label="TikTok @travelma3sundos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a>
     </div>
-    <p class="lead">Travel and lifestyle stories for hotels, resorts and destinations around the world, filmed with an editor's eye and told in Arabic to an audience that saves, shares and books.</p>
+    <p class="lead">Stays, spas, tables and experiences worth the trip, filmed with an editor's eye and told in Arabic to 26K people who plan their next escape from my feed.</p>
     <div class="cta"><a class="pill" href="#checkout">book a collab</a><a class="pill o" href="#results">see the numbers</a></div>
   </div>
   <div class="phones" id="shelf">
     <div class="phone"><video src="media/oneandonly.mp4" poster="media/poster-oneandonly.jpg" muted loop playsinline controls preload="none" aria-label="Reel: a spa day at One&amp;Only Portonovi, Montenegro"></video><span class="vc"><button class="pp" type="button" aria-label="Pause video">pause</button><button class="snd" type="button" aria-label="Turn sound on">sound</button></span><span class="cap">One&amp;Only Portonovi</span></div>
-    <div class="phone"><img src="media/p-cappadocia.jpg" alt="Sundos among hot-air balloons in Cappadocia"><span class="cap">Cappadocia, Türkiye</span></div>
+    <div class="phone"><video src="media/summit.mp4" poster="media/poster-summit.jpg" muted loop playsinline controls preload="none" aria-label="Reel: the glass floors of SUMMIT One Vanderbilt, New York"></video><span class="vc"><button class="pp" type="button" aria-label="Pause video">pause</button><button class="snd" type="button" aria-label="Turn sound on">sound</button></span><span class="cap">SUMMIT One Vanderbilt</span></div>
   </div>
   <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58"/><text><textPath href="#c">OPEN FOR COLLABS ✦ 2027 ✦ OPEN FOR COLLABS ✦</textPath></text><path d="M50 60h20M60 50v20" stroke="#2a1709" stroke-width="3" stroke-linecap="round"/></svg>
 </header>
 
 <section class="band about">
   <div class="wrap grid" id="about">
-    <div class="portrait rv"><span class="bub dots" aria-hidden="true">•••</span><img id="pimg" src="media/p-dubai.jpg" alt="Sundos in a black dress on the staircase of a hotel in Dubai"><span class="bub q"><span lang="ar">وين رحلتنا الجاية؟</span><small>where to next?</small></span></div>
+    <div class="portrait rv"><span class="bub dots" aria-hidden="true">•••</span><img id="pimg" src="media/p-cappadocia.jpg" alt="Sundos at sunrise among the hot-air balloons of Cappadocia, Türkiye"><span class="bub q"><span lang="ar">وين رحلتنا الجاية؟</span><small>where to next?</small></span></div>
     <div class="rv">
       <h2 class="big">hi<br>im sundos!</h2>
       <p class="kick">Travel &amp; lifestyle <i>content creator</i></p>
-      <p class="loc">Collaborating with hotels and brands worldwide</p>
+      <p class="loc">Arabic-speaking · working with brands worldwide</p>
       <div class="counts">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><b data-n="26.2" data-dec="1" data-suf="K">26.2K</b><span>Instagram followers</span></div></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18l5-6 4 4 7-9"/><path d="M15 7h5v5"/></svg><div><b data-n="10.56" data-dec="2" data-suf="%">10.56%</b><span>engagement, last 10 posts</span></div></div>
       </div>
-      <p class="txt">I'm <b>Sundos Gutty</b>, a <b>travel and lifestyle creator</b> working with <b>hotels, resorts and travel brands</b>. I grew my Arabic-speaking community from 1.2K to 25K followers with content that shows a place at its very best: the stays, the spa mornings, the views and the details that make a trip <b>truly worth it</b>. Your future guests see your property the way they would live it, and leave knowing exactly why it's worth booking.</p>
+      <p class="txt">I'm <b>Sundos Gutty</b>. I make travel and lifestyle content people keep: <b>stays worth the trip, tables worth the booking, experiences worth telling a friend about</b>. Hotels, restaurants, spas and lifestyle brands work with me to reach an Arabic-speaking audience that is <b>mostly women aged 25 to 44</b>, across the Gulf, North Africa and the Levant: the people who plan the trip and choose where to spend. I grew this community from 1.2K to 26K by being honest, specific and genuinely useful, and that is exactly how your brand will come across.</p>
       <span class="ar" lang="ar">تجارب تستاهل تنحكى</span>
     </div>
   </div>
@@ -258,9 +286,9 @@ footer small{opacity:.8}
         <h3>City guide carousel</h3>
         <p class="txt" style="font-size:14px">12 slides, posted November 21, 2026</p>
         <div class="bars" id="bars">
-          <div class="bar"><span>views</span><i data-w="100"></i><b data-n="49574">49,574</b></div>
-          <div class="bar"><span>reached</span><i data-w="64"></i><b data-n="31895">31,895</b></div>
-          <div class="bar"><span>my followers</span><i data-w="53"></i><b data-n="26272">26,272</b></div>
+          <div class="bar"><span>views</span><i data-w="100" style="width:100%"></i><b data-n="49574">49,574</b></div>
+          <div class="bar"><span>reached</span><i data-w="64" style="width:64%"></i><b data-n="31895">31,895</b></div>
+          <div class="bar"><span>my followers</span><i data-w="53" style="width:53%"></i><b data-n="26272">26,272</b></div>
         </div>
         <div class="chips3"><div><b data-n="867">867</b><span>saves</span></div><div><b data-n="425">425</b><span>shares</span></div><div><b data-n="103">103</b><span>new followers</span></div></div>
         <p class="src">From Instagram insights. Follower count as of December 3, 2026.</p>
@@ -268,19 +296,72 @@ footer small{opacity:.8}
       <div class="bubbles rv">
         <div class="say"><p><b>867</b> people saved it to plan their own trip.</p><small>saves mean intent</small></div>
         <div class="say"><p><b>425</b> shared it with the person they travel with.</p><small>shares mean new eyes</small></div>
-        <p class="txt">One genuinely useful guide reached more people than my entire following. That's the reach your hotel or destination gets when the content is made to be saved.</p>
+        <p class="txt">One genuinely useful guide reached more people than my entire following. Content made to be saved keeps working for your brand long after the post goes live.</p>
       </div>
     </div>
     <div class="strip rv" aria-label="Tools I use"><span>Instagram</span><span>Edits</span><span>CapCut</span><span>TikTok</span><span>Insights</span></div>
   </div>
 </section>
 
+
+<section class="band" id="audience" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="big rv">who's <span class="b">watching</span></h2>
+    <p class="txt rv" style="margin-top:14px">An Arabic-speaking audience in 45+ countries, led by women in their prime travel years: the ones who plan the trip, book the table and choose the hotel.</p>
+    <div class="aud">
+      <div class="acard rv"><h3>Gender</h3>
+        <div class="donut fill"><svg viewBox="0 0 120 120" role="img" aria-label="Women 53.4%, men 31.7%, not specified 15%"><circle r="50" cx="60" cy="60" style="stroke:var(--peri)"/><circle class="seg" r="50" cx="60" cy="60" style="stroke:var(--blue);stroke-dasharray:167.76 314.16;stroke-dashoffset:-0.00" data-p="53.4" data-o="0"/><circle class="seg" r="50" cx="60" cy="60" style="stroke:light-dark(#6b4226,#e0b48c);stroke-dasharray:99.59 314.16;stroke-dashoffset:-167.76" data-p="31.7" data-o="53.4"/></svg>
+          <div class="key"><span><i style="background:var(--blue)"></i>women <b data-n="53.4" data-dec="1" data-suf="%">53.4%</b></span><span><i style="background:light-dark(#6b4226,#e0b48c)"></i>men <b data-n="31.7" data-dec="1" data-suf="%">31.7%</b></span><span><i style="background:var(--peri)"></i>not specified 15%</span></div></div>
+      </div>
+      <div class="acard rv"><h3>Age</h3><b class="big2" data-n="74" data-suf="%">74%</b><p class="sub">are aged 25 to 44</p>
+        <div class="fill" style="margin-top:12px">
+          <div class="ab"><span>18–24</span><i data-w="25" style="width:25%"></i><b>11.5%</b></div>
+          <div class="ab top"><span>25–34</span><i data-w="100" style="width:100%"></i><b>45.4%</b></div>
+          <div class="ab top"><span>35–44</span><i data-w="63" style="width:63%"></i><b>28.7%</b></div>
+          <div class="ab"><span>45–54</span><i data-w="21" style="width:21%"></i><b>9.5%</b></div>
+          <div class="ab"><span>55+</span><i data-w="10" style="width:10%"></i><b>4.7%</b></div>
+        </div>
+      </div>
+      <div class="acard rv"><h3>Where they are</h3>
+        <div class="fill">
+          <div class="ab top"><span>North Africa</span><i data-w="100" style="width:100%"></i><b>35.2%</b></div>
+          <div class="ab top"><span>Levant &amp; Iraq</span><i data-w="77" style="width:77%"></i><b>27.0%</b></div>
+          <div class="ab top"><span>Gulf</span><i data-w="51" style="width:51%"></i><b>18.1%</b></div>
+          <div class="ab"><span>Europe</span><i data-w="33" style="width:33%"></i><b>11.5%</b></div>
+          <div class="ab"><span>N. America &amp; Australia</span><i data-w="12" style="width:12%"></i><b>4.1%</b></div>
+        </div>
+      </div>
+      <div class="acard rv"><h3>Top cities</h3>
+        <div class="cities"><span>Cairo</span><span>Amman</span><span>Riyadh</span><span>Dubai</span><span>Alexandria</span><span>Abu Dhabi</span><span>Baghdad</span><span>Casablanca</span><span>Jeddah</span></div>
+        <p class="sub" style="margin-top:14px">Plus a growing audience in Germany, France, the US and the UK.</p>
+      </div>
+    </div>
+    <p class="src">From Instagram follower insights, December 6, 2026. Percentages are shares of all followers.</p>
+  </div>
+</section>
+
 <section class="band" id="skills" style="padding-top:0">
   <div class="wrap">
-    <h2 class="big rv">what's in <span class="b">my suitcase?</span></h2>
+    <h2 class="big rv">what's in <span class="b">my bag?</span></h2>
     <div class="skillrow">
-      <svg class="case" viewBox="0 0 200 250" role="img" aria-label="A suitcase with NYC and Kotor stickers"><rect x="78" y="10" width="44" height="56" rx="8" fill="none" stroke="#4b2b14" stroke-width="7"/><rect x="28" y="60" width="144" height="160" rx="22" fill="#9fb7ea" stroke="#4b2b14" stroke-width="7"/><path d="M68 76v128M100 76v128M132 76v128" stroke="#4b2b14" stroke-width="4" opacity=".35"/><circle cx="60" cy="234" r="12" fill="#4b2b14"/><circle cx="140" cy="234" r="12" fill="#4b2b14"/><g transform="rotate(-14 122 148)"><circle cx="122" cy="148" r="26" fill="#fbf1e4" stroke="#4b2b14" stroke-width="3"/><text x="122" y="154" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="900" font-size="15" fill="#4b2b14">NYC</text></g><g transform="rotate(8 62 181)"><rect x="34" y="168" width="56" height="26" rx="13" fill="#4b2b14"/><text x="62" y="186" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="800" fill="#fbf1e4">KOTOR</text></g></svg>
-      <div><div class="cloud rv" id="cloud"></div><p class="txt rv" style="margin-top:22px">I shoot on my phone and edit everything myself, from the first cut to Arabic captions. Every skill here came from my own trips and 114 posts of trial and error.</p></div>
+      <div><button type="button" class="bag" id="bag" aria-expanded="false" aria-label="My work bag" aria-describedby="bagIn">
+        <span class="it" style="--w:58px;--x:-118px;--y:-150px;--r:-16deg"><svg viewBox="0 0 60 116"><rect x="2" y="2" width="56" height="112" rx="12" fill="#1d120a"/><rect x="6" y="6" width="48" height="104" rx="9" fill="#cddcf7"/><rect x="21" y="9" width="18" height="5" rx="2.5" fill="#1d120a"/><path d="M14 76l10-12 8 8 6-6 10 10v10H14z" fill="#9fb7ea"/><circle cx="40" cy="40" r="7" fill="#fbf1e4"/></svg></span>
+        <span class="it" style="--w:64px;--x:-40px;--y:-200px;--r:-6deg"><svg viewBox="0 0 64 64"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#igg)"/><rect x="14" y="14" width="36" height="36" rx="11" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="32" cy="32" r="8.5" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="43" cy="21" r="2.8" fill="#fff"/></svg></span>
+        <span class="it" style="--w:64px;--x:44px;--y:-196px;--r:8deg"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111"/><path d="M36 14h6a8 8 0 0 0 8 8v6a14 14 0 0 1-8-2.6V39a11 11 0 1 1-11-11v6.4a4.8 4.8 0 1 0 5 4.8z" fill="#25f4ee" transform="translate(-1.5 -1.5)"/><path d="M36 14h6a8 8 0 0 0 8 8v6a14 14 0 0 1-8-2.6V39a11 11 0 1 1-11-11v6.4a4.8 4.8 0 1 0 5 4.8z" fill="#fe2c55" transform="translate(1.5 1.5)"/><path d="M36 14h6a8 8 0 0 0 8 8v6a14 14 0 0 1-8-2.6V39a11 11 0 1 1-11-11v6.4a4.8 4.8 0 1 0 5 4.8z" fill="#fff"/></svg></span>
+        <span class="it" style="--w:78px;--x:120px;--y:-140px;--r:14deg"><svg viewBox="0 0 80 100"><rect x="6" y="2" width="72" height="96" rx="6" fill="#fbf1e4" stroke="#4b2b14" stroke-width="3"/><rect x="6" y="2" width="12" height="96" rx="4" fill="#9fb7ea"/><path d="M28 30h38M28 44h38M28 58h30" stroke="#c9b29a" stroke-width="3" stroke-linecap="round"/><text x="44" y="82" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="22" fill="#4b2b14">trip notes</text></svg></span>
+        <span class="it" style="--w:54px;--x:-6px;--y:-118px;--r:-10deg"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#9fb7ea"/><text x="30" y="43" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="900" font-size="38" fill="#2a1709">#</text></svg></span>
+        <svg class="body" viewBox="0 0 300 250" aria-hidden="true"><defs><linearGradient id="lth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2b14"/></linearGradient><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset=".5" stop-color="#c9a15a"/><stop offset="1" stop-color="#9c7637"/></linearGradient></defs>
+          <path d="M98 108 C98 40, 202 40, 202 108" fill="none" stroke="#3a210f" stroke-width="12" stroke-linecap="round"/><path d="M98 108 C98 40, 202 40, 202 108" fill="none" stroke="#6b4226" stroke-width="6" stroke-linecap="round"/>
+          <path d="M44 104 H256 L278 236 Q279 246 268 246 H32 Q21 246 22 236 Z" fill="url(#lth)"/>
+          <path d="M44 104 H256 L260 128 H40 Z" fill="#3a210f" opacity=".35"/>
+          <path d="M52 116 H248 M34 230 H266" stroke="#c9a15a" stroke-width="1.4" stroke-dasharray="4 4" opacity=".6"/>
+          <path d="M150 104 V150" stroke="#3a210f" stroke-width="2" opacity=".5"/>
+          <rect x="126" y="140" width="48" height="30" rx="6" fill="url(#gld)"/><rect x="132" y="146" width="36" height="18" rx="3" fill="none" stroke="#7d5a24" stroke-width="1.5"/><text x="150" y="160" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="18" fill="#5a3e14">S</text>
+          <circle cx="98" cy="108" r="7" fill="none" stroke="url(#gld)" stroke-width="4"/><circle cx="202" cy="108" r="7" fill="none" stroke="url(#gld)" stroke-width="4"/>
+          <path d="M60 236 l-6 8 M240 236 l6 8" stroke="#c9a15a" stroke-width="5" stroke-linecap="round"/></svg>
+      </button>
+      <p class="baghint" aria-hidden="true">hover or tap the bag</p><p class="sr" id="bagIn">Inside: my iPhone, Instagram, TikTok, a trip notebook and a hashtag.</p></div>
+      <div><div class="cloud rv" id="cloud"></div><p class="txt rv" style="margin-top:22px">Everything it takes to turn a stay into a story travels with me: I shoot on iPhone, edit in-house and write every caption in Arabic myself, so your brand gets one point of contact from brief to post.</p></div>
     </div>
   </div>
 </section>
@@ -288,7 +369,7 @@ footer small{opacity:.8}
 <section class="band" id="places" style="padding-top:0">
   <div class="wrap">
     <h2 class="big rv">where I've <span class="b">been</span></h2>
-    <div class="chips" id="filters" role="group" aria-label="Filter by region"></div>
+    <div class="chips" id="filters" role="group" aria-label="Filter photos"></div>
     <div class="pola" id="pola"></div>
   </div>
 </section>
@@ -297,7 +378,7 @@ footer small{opacity:.8}
 <section class="band menu" id="menu">
   <div class="wrap">
     <h2 class="big rv">the collab menu</h2>
-    <p class="txt rv" style="margin-top:14px">For hotels, tourism boards, airlines, attractions and travel brands. Every package is built around your brief; prices on request.</p>
+    <p class="txt rv" style="margin-top:14px">For hotels, restaurants, spas, tourism boards, airlines and lifestyle brands. Every package is shaped around your brief; rates on request.</p>
     <div class="tags" id="tags"></div>
     <div class="how rv"><span class="sig">how it works</span>
       <div class="steps">
@@ -319,15 +400,14 @@ footer small{opacity:.8}
         <input type="hidden" name="form-name" value="collab"><input type="hidden" name="deliverables" id="dlv">
         <p hidden><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></p>
         <div class="two"><label>Brand or company<input id="brand" name="brand" autocomplete="organization" placeholder="Hotel Aurora"></label><label>Your name *<input id="who" name="name" required aria-describedby="ferr" autocomplete="name" placeholder="Lina Haddad"></label></div>
-        <div class="two"><label>Your email *<input id="em" name="email" required aria-describedby="ferr" type="email" autocomplete="email" placeholder="lina@hotelaurora.com"></label><label>You are a<select id="type" name="type"><option>Hotel or resort</option><option>Tourism board</option><option>Airline</option><option>Attraction or experience</option><option>Travel product</option><option>Something else</option></select></label></div>
+        <div class="two"><label>Your email *<input id="em" name="email" required aria-describedby="ferr" type="email" autocomplete="email" placeholder="lina@hotelaurora.com"></label><label>You are a<select id="type" name="type"><option>Hotel or resort</option><option>Restaurant or café</option><option>Spa or wellness</option><option>Tourism board</option><option>Airline</option><option>Attraction or experience</option><option>Lifestyle brand</option><option>Something else</option></select></label></div>
         <fieldset><legend>What you'd like</legend><div class="chips" id="dl" style="margin-top:0"></div></fieldset>
         <div class="two"><label>Destination<input id="dest" name="destination" placeholder="Lisbon"></label><label>When<input id="when" name="when" placeholder="March 2027"></label></div>
         <label>Budget<select id="bud" name="budget"><option>Let's talk</option><option>Under $1,000</option><option>$1,000 to $3,000</option><option>$3,000 to $7,000</option><option>$7,000 and up</option><option>Hosted stay or barter</option></select></label>
         <label>Anything else<textarea id="msg" name="message" placeholder="Goals, must-have shots, links..."></textarea></label>
-        <div class="acts"><button type="submit" class="pill" id="send">send to Sundos ✈</button><a class="pill o" id="mailto" href="mailto:sundosgutty@gmail.com">or contact by email</a><button type="button" class="pill o" id="copy">copy brief</button><button type="button" class="pill o" id="reset">clear</button></div>
+        <div class="acts"><button type="submit" class="pill" id="send">send to Sundos ✈</button><a class="pill o" id="mailto" href="mailto:sundosgutty@gmail.com">or contact by email</a></div>
         <p class="note" id="ferr" aria-live="polite" style="color:light-dark(#b3261e,#ffb4ab)"></p>
         <p class="note" id="note" role="status"></p>
-        <details><summary style="cursor:pointer;font-weight:700">Show the brief as text</summary><textarea id="briefTxt" readonly aria-label="Your brief, ready to copy" style="margin-top:8px;min-height:180px"></textarea></details>
         <p style="margin:0">Or write to <b>sundosgutty@gmail.com</b></p>
       </form>
       <div class="rcpt" role="group" aria-label="Receipt preview">
@@ -348,9 +428,9 @@ footer small{opacity:.8}
 
 <footer class="band">
   <h2 class="big">let's travel together</h2>
-  <span class="sig">with Sundos</span>
+  <span class="sig wr">with Sundos</span>
   <p class="ar" lang="ar">يلا نسافر سوا</p>
-  <nav><a href="https://www.instagram.com/travelma3sundos/">Instagram @travelma3sundos</a><a href="https://www.tiktok.com/@travelma3sundos">TikTok @travelma3sundos</a><span>sundosgutty@gmail.com</span></nav>
+  <nav aria-label="Contact"><a href="https://www.instagram.com/travelma3sundos/" aria-label="Instagram @travelma3sundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@travelma3sundos" aria-label="TikTok @travelma3sundos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a><a href="mailto:sundosgutty@gmail.com" aria-label="Email sundosgutty@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></a></nav>
   <small>© 2026 Sundos Gutty. All photos and videos are my own.</small>
 </footer>
 
@@ -361,39 +441,39 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rm=matchMedia('(prefers-reduced-motion: reduce)');let still=rm.matches;
 
 const places=[
- ['p-paris-cafe','Café time','Paris','France','Europe'],['p-paris-rooftop','Rooftop lunch','Paris','France','Europe'],
- ['p-athens','Acropolis','Athens','Greece','Europe'],['p-halkidiki','Beach sunset','Halkidiki','Greece','Europe'],
- ['p-perast','Bay of Kotor','Perast','Montenegro','Europe'],['p-gjirokaster','Old bazaar','Gjirokastër','Albania','Europe'],
- ['p-valletta','Harbour views','Valletta','Malta','Europe'],['p-rome','Colosseum','Rome','Italy','Europe'],
- ['p-madrid','Royal Palace','Madrid','Spain','Europe'],['p-amsterdam','Canals','Amsterdam','Netherlands','Europe'],
- ['p-berlin','Brandenburg Gate','Berlin','Germany','Europe'],['p-new-york','Empire State view','New York','USA','Americas'],
- ['p-soho','SoHo','New York','USA','Americas'],['p-san-francisco','Golden Gate','San Francisco','USA','Americas'],
- ['p-cappadocia','Hot-air balloons','Cappadocia','Türkiye','Asia & Middle East'],['p-dubai','Hotel stay','Dubai','UAE','Asia & Middle East'],
- ['p-tbilisi','Terrace views','Tbilisi','Georgia','Asia & Middle East'],['p-taipei','Taipei 101','Taipei','Taiwan','Asia & Middle East']];
-const skills=['Reels','guide carousels','Arabic copywriting','hotel reviews','Stories','editing','luxury stays','photography','trip planning','hooks that get saved','hidden gems','city guides'];
-const tags=[['Reels','Experience Reels with Arabic captions or voiceover, hooks built for saves and shares, your location pinned.'],
+ ['p-paris-cafe','Café time','Paris','France','Europe'],['p-rome','Colosseum','Rome','Italy','Europe'],
+ ['p-athens','Acropolis','Athens','Greece','Europe'],['p-perast','Bay of Kotor','Perast','Montenegro','Europe'],
+ ['p-valletta','Harbour views','Valletta','Malta','Europe'],['p-madrid','Royal Palace','Madrid','Spain','Europe'],
+ ['p-gjirokaster','Old bazaar','Gjirokastër','Albania','Europe'],['p-amsterdam','Canals','Amsterdam','Netherlands','Europe'],
+ ['p-berlin','Brandenburg Gate','Berlin','Germany','Europe'],
+ ['p-cappadocia','Hot-air balloons','Cappadocia','Türkiye','Beyond Europe'],['p-dubai','Hotel stay','Dubai','UAE','Beyond Europe'],
+ ['p-new-york','Empire State view','New York','USA','Beyond Europe'],['p-taipei','Taipei 101','Taipei','Taiwan','Beyond Europe'],
+ ['p-tbilisi','Terrace views','Tbilisi','Georgia','Beyond Europe'],
+ ['p-painting','Painting night','Painting night','experiences','Experiences'],['p-puppy','Puppy cuddles','Puppy time','experiences','Experiences']];
+const skills=['hotel reels','spa days','restaurant reviews','Arabic copywriting','Stories','editing','photography','city guides','hooks that get saved','couple getaways','hidden gems','UGC'];
+const tags=[['Reels','Cinematic Reels with Arabic captions or voiceover, hooks built to be saved and shared, your location tagged.'],
  ['Carousels','Story-driven guide carousels: the format behind my best-performing post.'],
  ['Stories','Check-in, room, amenities and location, with link stickers and tags.'],
  ['UGC','Photos and vertical video licensed for your own channels, by agreement.'],
- ['Hosted stays','Overnight or multi-day visits covered across Reels, carousels and Stories.'],
+ ['Hosted experiences','A stay, a tasting menu, a spa day or a full weekend, covered across Reels, carousels and Stories.'],
  ['Results report','Reach, saves, shares and new followers from Instagram insights after posting.']];
-const deliv=['Reels','Carousel','Stories','UGC for your channels','Hosted stay'];
+const deliv=['Reels','Carousel','Stories','UGC for your channels','Hosted experience'];
 
-const cities=[...new Set(places.map(p=>p[2]))];
-const mq=cities.map(c=>`<span>${esc(c)}</span><i>travel</i>`).join('');$('#mq').innerHTML=mq;$('#mq2').innerHTML=mq;
+const what=['hotel reels','spa experiences','restaurants','couple dates','rooftop dinners','city guides','weekend escapes','beach clubs','café hopping','hidden gems'];
+const mq=what.map(c=>`<span>${esc(c)}</span><i>&amp;</i>`).join('');$('#mq').innerHTML=mq;$('#mq2').innerHTML=mq;
 $('#cloud').innerHTML=skills.map((t,i)=>`<span style="--r:${[-3,2,-1,3,-2,1][i%6]}deg">${esc(t)}</span>`).join('');
 $('#tags').innerHTML=tags.map(([h,p])=>`<div class="tag rv"><h3>${esc(h)}</h3><p>${esc(p)}</p><small>price on request</small></div>`).join('');
 
-const regions=['All','Europe','Americas','Asia & Middle East'];
+const regions=['All','Europe','Beyond Europe','Experiences'];
 $('#filters').innerHTML=regions.map((r,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
-$('#pola').innerHTML=places.map(([f,t,c,d,r],i)=>`<button type="button" class="pc rv" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;--t:${[4,-5,3,-2][i%4]}deg" data-r="${esc(r)}" data-i="${i}" aria-label="Open photo: ${esc(t)}, ${esc(c)}"><img src="media/${f}.jpg" alt="" loading="lazy"><span class="cap">${esc(c)}<small>${esc(d)}</small></span></button>`).join('');
+$('#pola').innerHTML=places.map(([f,t,c,d,r],i)=>`<button type="button" class="pc rv" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;--t:${[4,-5,3,-2][i%4]}deg" data-r="${esc(r)}" data-i="${i}" aria-label="Open photo: ${esc(t===c?t:t+', '+c)}"><img src="media/${f}.jpg" alt="" loading="lazy"><span class="cap">${esc(c)}<small>${esc(d)}</small></span></button>`).join('')+'<div class="more rv"><b>&amp; much more</b><span>Montenegro to Taiwan, hotel rooftops to painting nights. Your place could be next.</span></div>';
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
  $$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
  $$('.pc').forEach(d=>d.hidden=!(b.dataset.r==='All'||d.dataset.r===b.dataset.r))});
 
 const lb=$('#lb');let cur=0;
 const vis=()=>$$('.pc').filter(d=>!d.hidden).map(d=>+d.dataset.i);
-const show=i=>{cur=i;const [f,t,c,d]=places[i];$('#lbImg').src=`media/${f}.jpg`;$('#lbImg').alt=`${t}, ${c}`;$('#lbCap').textContent=`${t}, ${c} · ${d}`};
+const show=i=>{cur=i;const [f,t,c,d]=places[i];$('#lbImg').src=`media/${f}.jpg`;$('#lbImg').alt=t===c?t:`${t}, ${c}`;$('#lbCap').textContent=t===c?t:`${t}, ${c} · ${d}`};
 const move=s=>{const v=vis(),k=v.indexOf(cur);show(v[(k+s+v.length)%v.length])};
 $('#pola').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;show(+b.dataset.i);lb.showModal()});
 $('#lbClose').onclick=()=>lb.close();$('#lbPrev').onclick=()=>move(-1);$('#lbNext').onclick=()=>move(1);
@@ -401,7 +481,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 
 // nav highlight + parallax
-const navSecs=['about','results','skills','places','menu','checkout'].map(id=>document.getElementById(id)).filter(Boolean);
+const navSecs=['about','results','audience','skills','places','menu','checkout'].map(id=>document.getElementById(id)).filter(Boolean);
 const markNav=()=>{const y=Math.max(innerHeight*.4,140);let cur=null;for(const s of navSecs)if(s.getBoundingClientRect().top<=y)cur=s;
  $$('.links a').forEach(a=>{const on=!!cur&&a.hash==='#'+cur.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};
 const g1=$('#g1'),g2=$('#g2'),g3=$('#g3');
@@ -413,15 +493,17 @@ if(matchMedia('(pointer:fine)').matches){port.addEventListener('pointermove',e=>
 
 // reveal + bars
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
-const grow=()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%');
+const C=2*Math.PI*50;
+const fillIn=box=>{box.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');box.querySelectorAll('.seg').forEach(c=>{c.style.strokeDasharray=`${C*c.dataset.p/100} ${C}`})};
+const fills=$$('#bars,.fill');const grow=()=>fills.forEach(fillIn);
 const nums=$$('[data-n]');
 nums.forEach(el=>{const t=el.textContent;el.textContent='';const a=document.createElement('span');a.className='sr';a.textContent=t;const b=document.createElement('span');b.className='cu';b.setAttribute('aria-hidden','true');b.textContent=t;el.append(a,b)});
 const fmt=(el,v)=>{const d=+(el.dataset.dec||0);el.querySelector('.cu').textContent=v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+(el.dataset.suf||'')};
 const done=()=>nums.forEach(el=>fmt(el,+el.dataset.n));
 const count=el=>{const end=+el.dataset.n,t0=performance.now(),D=2400;const step=t=>{const k=Math.min(1,(t-t0)/D);if(still||k>=1){fmt(el,end);return}fmt(el,end*(1-Math.pow(1-k,3)));requestAnimationFrame(step)};requestAnimationFrame(step)};
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.intersectionRatio<.6)return;co.unobserve(e.target);count(e.target)}),{threshold:.6});
-const bo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){grow();bo.disconnect()}},{threshold:.3});
-if(!still){$$('.rv').forEach(el=>io.observe(el));document.documentElement.classList.add('js');bo.observe($('#bars'));nums.forEach(el=>{fmt(el,0);co.observe(el)})}else grow();
+const bo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fillIn(e.target);bo.unobserve(e.target)}),{threshold:.3});
+if(!still){$$('.rv,.wr').forEach(el=>io.observe(el));document.documentElement.classList.add('js');fills.forEach(f=>{f.querySelectorAll('i[data-w]').forEach(i=>i.style.width='0');f.querySelectorAll('.seg').forEach(c=>c.style.strokeDasharray=`0 ${C}`);bo.observe(f)});nums.forEach(el=>{fmt(el,0);co.observe(el)})}else grow();
 
 // reels
 const sndLabel=(b,m)=>{b.textContent=m?'sound':'mute';b.setAttribute('aria-label',m?'Turn sound on':'Turn sound off')};
@@ -437,10 +519,15 @@ $$('.snd').forEach(b=>b.onclick=()=>{const v=b.closest('.phone').querySelector('
  vids.forEach(o=>{if(o!==v){o.muted=true;sndLabel(o.parentElement.querySelector('.snd'),true)}});
  v.muted=!v.muted;sndLabel(b,v.muted);if(!v.muted&&v.paused&&!still&&v.dataset.user!=='paused')v.play().catch(err=>fail(v,err))});
 let userStill=false;const mt=$('#mt');
-const setStill=()=>{const was=still;still=rm.matches||userStill;mt.hidden=rm.matches;document.documentElement.classList.toggle('still',userStill);if(still){document.documentElement.classList.remove('js');grow();co.disconnect();done();vids.forEach(v=>v.pause());g1.style.transform=g2.style.transform=g3.style.transform=pimg.style.transform=''}else if(was){document.documentElement.classList.add('js');$$('.rv').forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});vids.forEach(v=>{vo.unobserve(v);if(!v.controls)vo.observe(v)})}};
+const setStill=()=>{const was=still;still=rm.matches||userStill;mt.hidden=rm.matches;document.documentElement.classList.toggle('still',userStill);if(still){document.documentElement.classList.remove('js');grow();bo.disconnect();co.disconnect();done();vids.forEach(v=>v.pause());g1.style.transform=g2.style.transform=g3.style.transform=pimg.style.transform=''}else if(was){document.documentElement.classList.add('js');$$('.rv,.wr').forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});vids.forEach(v=>{vo.unobserve(v);if(!v.controls)vo.observe(v)})}};
 rm.addEventListener('change',setStill);
 mt.onclick=()=>{userStill=!userStill;mt.setAttribute('aria-pressed',userStill);setStill()};
 mt.hidden=rm.matches;
+
+// bag: tap or press to open, hover opens it too on mouse devices
+const bag=$('#bag');let pinned=false;const setBag=o=>{bag.setAttribute('aria-expanded',o);bag.classList.toggle('open',o)};
+bag.onclick=()=>{const open=bag.getAttribute('aria-expanded')==='true';if(open&&!pinned){pinned=true;return}pinned=!open;setBag(!open)};
+bag.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setBag(true)});bag.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned)setBag(false)});
 
 // checkout
 $('#dl').innerHTML=deliv.map(d=>`<button type="button" class="chip" aria-pressed="false">${esc(d)}</button>`).join('');
@@ -449,6 +536,7 @@ const val=id=>$('#'+id).value.trim();
 const picked=()=>$$('#dl .chip').filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent);
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const brief=()=>[`Collab inquiry for travel ma3 sundos`,``,`Brand: ${val('brand')||'(not given)'}`,`Contact: ${val('who')||'(not given)'}${val('em')?' <'+val('em')+'>':''}`,`Type: ${val('type')}`,`Deliverables: ${picked().join(', ')||'(to discuss)'}`,`Destination: ${val('dest')||'(to discuss)'}`,`Timing: ${val('when')||'Flexible'}`,`Budget: ${val('bud')}`,``,val('msg')].join('\n').trim();
+let shown='',sending=false,act=0;
 const render=()=>{
  const b=val('brand');$('#rBrand').textContent=b||'your brand';$('#rWho').textContent=val('who')||'your name';
  $('#rDest').textContent=val('dest')||'anywhere';$('#rWhen').textContent=val('when')||'flexible';$('#rBud').textContent=val('bud');
@@ -457,8 +545,8 @@ const render=()=>{
  const h=hash(b+val('dest')+val('who'));$('#rNo').textContent='no. '+String(h%900+100);
  $('#bar').style.setProperty('--a',(2+h%3)+'px');$('#bar').style.setProperty('--b',(5+(h%3)+((h>>>3)%4))+'px');
  $('#mailto').href='mailto:sundosgutty@gmail.com?subject='+encodeURIComponent('Collab: '+(b||'travel ma3 sundos'))+'&body='+encodeURIComponent(brief());
- if($('#briefTxt').value&&$('#briefTxt').value!==brief()){$('#note').classList.remove('ok');$('#note').textContent=''}
- $('#briefTxt').value=brief();$('#dlv').value=items.join(', ');
+ if(shown&&shown!==brief()&&!sending){$('#note').classList.remove('ok');$('#note').textContent=''}
+ shown=brief();$('#dlv').value=items.join(', ');
  try{sessionStorage.setItem(KEY,JSON.stringify({v:Object.fromEntries(ids.map(i=>[i,$('#'+i).value])),d:items}))}catch(e){}};
 try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s){ids.forEach(i=>{if(s.v[i]!=null)$('#'+i).value=s.v[i]});$$('#dl .chip').forEach(c=>c.setAttribute('aria-pressed',s.d.includes(c.textContent)))}}catch(e){}
 $('#f').addEventListener('input',render);$('#f').addEventListener('change',render);const okEmail=()=>{const el=$('#em');return !!el.value.trim()&&el.checkValidity()&&/@[^@.]+(\.[^@.]+)+$/.test(el.value.trim())};
@@ -466,21 +554,19 @@ let tried=false;
 const checkFields=()=>{const bad=[];$('#who').setAttribute('aria-invalid',!val('who'));if(!val('who'))bad.push($('#who'));const eb=!okEmail();$('#em').setAttribute('aria-invalid',eb);if(eb)bad.push($('#em'));const nb=!val('who');const m=nb&&eb?'Please add your name and a valid email so I can reply.':nb?'Please add your name so I can reply.':eb?'Please add a valid email so I can reply.':'';if($('#ferr').textContent!==m)$('#ferr').textContent=m;return bad};
 ['who','em'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(tried)checkFields()}));
 let lastSent='';
-let sending=false,act=0;$('#f').noValidate=true;
+$('#f').noValidate=true;
 $('#f').addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
  tried=true;const bad=checkFields();
  const n=$('#note');n.classList.remove('ok');
  if(bad.length){bad[0].focus();return}
  const snap=brief();if(snap===lastSent){act++;n.textContent='This brief was already sent. Change something to send an updated one.';return}
- const me=++act;sending=true;const btn=$('#send');btn.disabled=true;$('#copy').disabled=true;btn.textContent='sending…';
+ const me=++act;sending=true;const btn=$('#send');btn.disabled=true;btn.textContent='sending…';
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('#f'))).toString()});
   if(!r.ok)throw new Error(r.status);lastSent=snap;act++;n.classList.add('ok');n.textContent=brief()===snap?'Thank you! Your brief is on its way to Sundos.':'Sent the version from before your last edits. Press send again to include them.'}
  catch(err){act++;n.classList.remove('ok');n.textContent='Sending didn\'t work just now. Please use "or contact by email" instead.'}
- finally{sending=false;btn.disabled=false;$('#copy').disabled=false;btn.textContent='send to Sundos ✈'}});
+ finally{sending=false;btn.disabled=false;btn.textContent='send to Sundos ✈'}});
 $('#dl').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');render()});
-$('#copy').onclick=async()=>{const snap=brief(),me=++act;try{await navigator.clipboard.writeText(snap);if(me!==act||sending)return;$('#note').classList.remove('ok');$('#note').textContent=snap===brief()?'Brief copied. Paste it into an email to sundosgutty@gmail.com.':'The brief changed while copying. Press "copy brief" again.'}catch(e){if(me!==act||sending)return;$('#note').textContent='Copying was blocked here. Open "Show the brief as text" below and copy it by hand.'}};
-$('#mailto').addEventListener('click',()=>{act++;$('#note').classList.remove('ok');$('#note').textContent='Your email app should open with the brief filled in. If it doesn\'t, copy the brief instead.'});
-$('#reset').onclick=()=>{act++;$('#f').reset();tried=false;$('#ferr').textContent='';$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('#note').classList.remove('ok');$$('#dl .chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('#note').textContent='';render()};
+$('#mailto').addEventListener('click',()=>{act++;$('#note').classList.remove('ok');$('#note').textContent='Your email app should open with the brief filled in. If it doesn\'t, write to sundosgutty@gmail.com.'});
 render();
 }
 </script>
